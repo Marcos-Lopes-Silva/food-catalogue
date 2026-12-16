@@ -7,6 +7,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -39,7 +40,7 @@ class OrderControllerTest {
             List.of(new ItemOrderRequest(UUID.randomUUID(), 1)));
 
     private OrderResponse response(UUID userId) {
-        return new OrderResponse(UUID.randomUUID(), "Ana", userId, "16999", new BigDecimal("10.00"), List.of());
+        return new OrderResponse(UUID.randomUUID(), "Ana", userId, "16999", new BigDecimal("10.00"), Instant.now(), List.of());
     }
 
     private Jwt jwt() {

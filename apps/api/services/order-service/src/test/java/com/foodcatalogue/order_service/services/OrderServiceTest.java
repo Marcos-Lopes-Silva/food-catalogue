@@ -10,6 +10,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -69,6 +70,7 @@ class OrderServiceTest {
                 .userId(ownerId)
                 .customerName("Ana")
                 .customerTel("16999")
+                .createdAt(Instant.parse("2026-12-01T12:00:00Z"))
                 .build();
         for (var item : items) {
             order.addItem(item);
@@ -176,6 +178,7 @@ class OrderServiceTest {
         assertThat(order.getItems()).extracting(OrderItem::getProductId).containsExactly(SODA_ID);
         assertThat(order.getTotalPrice()).isEqualByComparingTo("24.00");
         assertThat(response.totalPrice()).isEqualByComparingTo("24.00");
+        assertThat(response.createdAt()).isEqualTo(order.getCreatedAt());
     }
 
     @Test
