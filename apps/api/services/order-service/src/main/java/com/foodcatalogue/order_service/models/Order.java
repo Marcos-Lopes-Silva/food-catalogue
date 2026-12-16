@@ -1,6 +1,7 @@
 package com.foodcatalogue.order_service.models;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -24,7 +25,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@Builder 
+@Builder
 public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -33,23 +34,31 @@ public class Order {
     private String customerName;
     private String customerTel;
     private BigDecimal totalPrice;
+    private LocalDate createdAt;
+    private LocalDate updatedAt;
 
     @OneToMany(mappedBy = "order", orphanRemoval = true, cascade = CascadeType.ALL)
     @Builder.Default
     private List<OrderItem> items = new ArrayList<>();
 
-    public void updateDetails(String customerName, String customerTel,
-            BigDecimal totalPrice, List<OrderItem> newItems) {
+    public void updateDetails(String customerName, String customerTel) {
         this.customerName = customerName;
         this.customerTel = customerTel;
-        this.totalPrice = totalPrice;
-
-        this.items.clear();
-        newItems.forEach(this::addItem);
     }
 
     public void addItem(OrderItem item) {
         item.setOrder(this);
-        this.items.add(item);
+        items.add(item);
+    }
+
+    public void calculateTotal() {
+        this.totalPrice = items.stream()
+                .map(item -> item.getPrice().multiply(new BigDecimal(item.getQuantity())))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    public void clearItems() {
+        items.forEach(i -> i.setOrder(null));
+        items.clear();
     }
 }
