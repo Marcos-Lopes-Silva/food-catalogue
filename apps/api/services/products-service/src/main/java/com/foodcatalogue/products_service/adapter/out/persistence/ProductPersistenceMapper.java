@@ -8,14 +8,8 @@ final class ProductPersistenceMapper {
     }
 
     static Product toDomain(ProductJpaEntity entity) {
-        return Product.builder()
-                .id(entity.getId())
-                .name(entity.getName())
-                .description(entity.getDescription())
-                .imageUrl(entity.getImageUrl())
-                .price(entity.getPrice())
-                .available(entity.isAvailable())
-                .build();
+        return Product.restore(entity.getId(), entity.getName(), entity.getDescription(),
+                entity.getImageUrl(), entity.getPrice(), entity.isAvailable());
     }
 
     static ProductJpaEntity toEntity(Product product) {

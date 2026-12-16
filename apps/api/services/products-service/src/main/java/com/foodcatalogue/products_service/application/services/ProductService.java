@@ -54,25 +54,21 @@ public class ProductService implements GetProductUseCase, DeleteProductUseCase, 
     @Override
     @Transactional
     public Product create(CreateProductCommand command) {
-        var product = Product.builder()
-                .name(command.name())
-                .description(command.description())
-                .imageUrl(command.imageUrl())
-                .price(command.price())
-                .available(command.available())
-                .build();
+        var product = Product.create(command.name(), command.description(), command.imageUrl(), command.price(), command.available());
         return productRepository.save(product);
     }
 
     @Override
     @Transactional
-    public Product update(UUID id, UpdateProductCommand command) {
+    public Product update(UUID id, UpdateProductCommand c) {
         var product = getById(id);
-        product.setName(command.name());
-        product.setDescription(command.description());
-        product.setImageUrl(command.imageUrl());
-        product.changePrice(command.price());
-        product.setAvailable(command.available());
+        product.rename(c.name());
+        product.describe(c.description(), c.imageUrl());
+        product.changePrice(c.price());
+        if (c.available())
+            product.makeAvailable();
+        else
+            product.makeUnavailable();
         return productRepository.save(product);
     }
 }
