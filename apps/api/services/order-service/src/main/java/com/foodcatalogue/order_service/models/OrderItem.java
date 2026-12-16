@@ -26,6 +26,7 @@ public class OrderItem {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+    private UUID productId;
     private String name;
     private BigDecimal price;
     private Integer quantity;
