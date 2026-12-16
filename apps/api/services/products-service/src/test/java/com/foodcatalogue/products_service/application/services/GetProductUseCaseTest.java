@@ -60,10 +60,6 @@ class GetProductUseCaseTest {
     }
 
     private static Product product(String name, String price) {
-        return Product.builder()
-                .name(name)
-                .price(new BigDecimal(price))
-                .available(true)
-                .build();
+        return Product.create(name, null, null, new BigDecimal(price), true);
     }
 }

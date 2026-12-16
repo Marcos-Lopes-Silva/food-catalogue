@@ -25,11 +25,7 @@ class DeleteProductUseCaseTest {
 
     @Test
     void deleteRemovesProduct() {
-        var product = repository.save(Product.builder()
-                .name("X-Burger")
-                .price(new BigDecimal("25.90"))
-                .available(true)
-                .build());
+        var product = repository.save(Product.create("X-Burger", null, null, new BigDecimal("25.90"), true));
 
         useCase.delete(product.getId());
 

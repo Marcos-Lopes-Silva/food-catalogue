@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import com.foodcatalogue.products_service.application.port.in.UpdateProductCommand;
 import com.foodcatalogue.products_service.application.port.in.UpdateProductUseCase;
+import com.foodcatalogue.products_service.domain.exception.InvalidProductException;
 import com.foodcatalogue.products_service.domain.exception.ProductNotFoundException;
 import com.foodcatalogue.products_service.domain.model.Product;
 
@@ -24,13 +25,8 @@ class UpdateProductUseCaseTest {
     void setUp() {
         repository = new InMemoryProductRepository();
         useCase = new ProductService(repository);
-        existing = repository.save(Product.builder()
-                .name("X-Burger")
-                .description("Antigo")
-                .imageUrl("http://img/old.png")
-                .price(new BigDecimal("25.90"))
-                .available(true)
-                .build());
+        existing = repository.save(Product.create("X-Burger", "Antigo", "http://img/old.png",
+                new BigDecimal("25.90"), true));
     }
 
     @Test
@@ -60,11 +56,19 @@ class UpdateProductUseCaseTest {
     }
 
     @Test
+    void updateRejectsBlankName() {
+        var command = new UpdateProductCommand("  ", null, new BigDecimal("29.90"), null, true);
+
+        assertThatThrownBy(() -> useCase.update(existing.getId(), command))
+                .isInstanceOf(InvalidProductException.class);
+    }
+
+    @Test
     void updateRejectsNonPositivePriceAndKeepsStoredProduct() {
         var command = new UpdateProductCommand("X-Salada", null, BigDecimal.ZERO, null, true);
 
         assertThatThrownBy(() -> useCase.update(existing.getId(), command))
-                .isInstanceOf(IllegalArgumentException.class);
+                .isInstanceOf(InvalidProductException.class);
 
         assertThat(repository.findById(existing.getId()))
                 .hasValueSatisfying(saved -> {

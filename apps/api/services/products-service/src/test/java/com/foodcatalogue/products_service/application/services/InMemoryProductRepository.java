@@ -36,9 +36,6 @@ class InMemoryProductRepository implements ProductRepository {
     @Override
     public Product save(Product product) {
         var toStore = copy(product);
-        if (toStore.getId() == null) {
-            toStore.setId(UUID.randomUUID());
-        }
         store.put(toStore.getId(), toStore);
         return copy(toStore);
     }
@@ -53,13 +50,7 @@ class InMemoryProductRepository implements ProductRepository {
     }
 
     private static Product copy(Product p) {
-        return Product.builder()
-                .id(p.getId())
-                .name(p.getName())
-                .description(p.getDescription())
-                .imageUrl(p.getImageUrl())
-                .price(p.getPrice())
-                .available(p.isAvailable())
-                .build();
+        return Product.restore(p.getId(), p.getName(), p.getDescription(),
+                p.getImageUrl(), p.getPrice(), p.isAvailable());
     }
 }
