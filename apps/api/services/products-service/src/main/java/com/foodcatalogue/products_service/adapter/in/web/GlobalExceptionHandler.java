@@ -1,4 +1,4 @@
-package com.foodcatalogue.products_service.controllers.handlers;
+package com.foodcatalogue.products_service.adapter.in.web;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -9,7 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.foodcatalogue.products_service.exceptions.ProductNotFoundException;
+import com.foodcatalogue.products_service.domain.exception.ProductNotFoundException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {

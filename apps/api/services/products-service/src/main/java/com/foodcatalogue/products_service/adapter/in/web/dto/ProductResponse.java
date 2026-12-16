@@ -1,9 +1,9 @@
-package com.foodcatalogue.products_service.dto;
+package com.foodcatalogue.products_service.adapter.in.web.dto;
 
 import java.math.BigDecimal;
 import java.util.UUID;
 
-import com.foodcatalogue.products_service.domain.Product;
+import com.foodcatalogue.products_service.domain.model.Product;
 
 public record ProductResponse(UUID id, String name, String description, String imageUrl, BigDecimal price, Boolean available) {
     public static ProductResponse from(Product p) {

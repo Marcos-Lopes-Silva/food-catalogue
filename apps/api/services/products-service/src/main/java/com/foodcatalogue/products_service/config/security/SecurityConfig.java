@@ -1,4 +1,4 @@
-package com.foodcatalogue.products_service.security;
+package com.foodcatalogue.products_service.config.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
