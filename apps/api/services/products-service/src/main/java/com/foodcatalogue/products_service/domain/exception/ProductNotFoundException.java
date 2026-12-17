@@ -1,4 +1,4 @@
-package com.foodcatalogue.products_service.exceptions;
+package com.foodcatalogue.products_service.domain.exception;
 
 public class ProductNotFoundException extends RuntimeException {
     public ProductNotFoundException(String message) {
