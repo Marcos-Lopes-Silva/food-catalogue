@@ -7,14 +7,13 @@ import com.foodcatalogue.products_service.domain.exception.InvalidProductExcepti
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.AccessLevel;
 
-@AllArgsConstructor
-@NoArgsConstructor
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Getter
 public class Product {
     
-    private UUID id;
+    private final UUID id;
     private String name;
     private String description;
     private String imageUrl;
